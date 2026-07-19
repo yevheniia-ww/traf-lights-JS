@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Світлофор</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .traffic-light {
+            width: 120px;
+            padding: 20px;
+            margin: 0 auto 20px;
+
+            background-color: #222;
+            border-radius: 20px;
+        }
+
+        .light {
+            width: 70px;
+            height: 70px;
+            margin: 15px auto;
+
+            border-radius: 50%;
+            background-color: #555;
+        }
+
+        .red.active {
+            background-color: red;
+        }
+
+        .yellow.active {
+            background-color: yellow;
+        }
+
+        .green.active {
+            background-color: green;
+        }
+
+        button {
+            padding: 10px 20px;
+            border: none;
+            cursor: pointer;
+
+            background-color: #333;
+            color: white;
+            font-size: 16px;
+            border-radius: 5px;
+        }
+
+        button:hover {
+            background-color: #555;
+        }
+    </style>
+</head>
+<body>
+    <h1>Світлофор</h1>
+
+    <div class="traffic-light">
+        <div class="light red active"></div>
+        <div class="light yellow"></div>
+        <div class="light green"></div>
+    </div>
+
+    <button id="switchButton">Перемкнути</button>
+
+    <script>
+        var lights = document.querySelectorAll(".light");
+        var button = document.getElementById("switchButton");
+
+        var currentLight = 0;
+
+        button.addEventListener("click", function () {
+            lights[currentLight].classList.remove("active");
+
+            currentLight++;
+
+            if (currentLight === lights.length) {
+                currentLight = 0;
+            }
+
+            lights[currentLight].classList.add("active");
+        });
+    </script>
+</body>
+</html>
